@@ -1,0 +1,227 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}About Us - EcoTradeHub{% endblock %}
+
+{% block content %}
+<!-- About Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">About EcoTradeHub</h1>
+                    <p class="hero-subtitle">Empowering a sustainable future through innovative blockchain-based energy trading solutions. Join us in revolutionizing the renewable energy marketplace.</p>
+                    <div class="hero-buttons">
+                        <a href="{% url 'register' %}" class="btn-hero-primary">
+                            <i class="fas fa-rocket"></i> Join Our Mission
+                        </a>
+                        <a href="{% url 'market' %}" class="btn-hero-secondary">
+                            <i class="fas fa-leaf"></i> Explore Platform
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-globe-americas" style="font-size: 15rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-5">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="service-title">Our Mission</h3>
+                    <p class="service-description">
+                        Empowering a sustainable future by providing innovative and efficient energy trading solutions. We are committed to delivering high-quality blockchain technology, exceptional user experience, and cutting-edge security to reduce our carbon footprint and promote renewable energy adoption. Our mission is to make clean, reliable, and affordable energy trading accessible to everyone, fostering a greener and more resilient world for generations to come.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-5">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="service-title">Our Vision</h3>
+                    <p class="service-description">
+                        To be a global leader in the transition to renewable energy trading, inspiring a world where every individual and business can participate in clean energy markets. We envision a future where blockchain-powered energy trading is the primary method for energy distribution, reducing dependence on fossil fuels, mitigating climate change, and creating a healthier planet. Our goal is to lead the way in energy trading innovation, education, and accessibility.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Values Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Core Values</h2>
+            <p>The principles that guide everything we do at EcoTradeHub</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4 class="stats-label">Sustainability</h4>
+                    <p class="mt-3">Committed to promoting renewable energy and reducing environmental impact through innovative trading solutions.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="stats-label">Security</h4>
+                    <p class="mt-3">Blockchain technology ensures transparent, secure, and immutable energy trading transactions for all users.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4 class="stats-label">Innovation</h4>
+                    <p class="mt-3">Continuously developing cutting-edge solutions to revolutionize the energy trading landscape.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="stats-label">Community</h4>
+                    <p class="mt-3">Building a global community of energy traders committed to a sustainable and prosperous future.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company History Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Journey</h2>
+            <p>From concept to leading energy trading platform</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="service-title">2023 - The Idea</h4>
+                    <p class="service-description">Founded with the vision of democratizing renewable energy trading through blockchain technology. Our team of energy and technology experts came together to solve the challenges in traditional energy markets.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="service-title">2024 - Development</h4>
+                    <p class="service-description">Intensive development phase where we built our blockchain infrastructure, smart contracts, and user-friendly platform. Rigorous testing and security audits ensured a robust foundation.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4 class="service-title">2024 - Launch</h4>
+                    <p class="service-description">Official launch of EcoTradeHub platform, enabling users worldwide to trade renewable energy units securely and transparently. Growing community of sustainable energy advocates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Meet Our Team</h2>
+            <p>The passionate individuals driving the future of energy trading</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card">
+                    <div class="text-center mb-4">
+                        <div class="testimonial-avatar mx-auto mb-3" style="width: 5rem; height: 5rem; font-size: 2rem;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h5>Sarah Johnson</h5>
+                        <p class="text-muted">CEO & Founder</p>
+                    </div>
+                    <p class="testimonial-text">Former renewable energy consultant with 15+ years experience. Passionate about sustainable technology and blockchain innovation. Leading EcoTradeHub's mission to democratize energy trading.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card">
+                    <div class="text-center mb-4">
+                        <div class="testimonial-avatar mx-auto mb-3" style="width: 5rem; height: 5rem; font-size: 2rem;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h5>Michael Chen</h5>
+                        <p class="text-muted">CTO & Co-Founder</p>
+                    </div>
+                    <p class="testimonial-text">Blockchain architect and smart contract expert. Previously led development teams at major fintech companies. Ensures EcoTradeHub's platform remains secure, scalable, and innovative.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card">
+                    <div class="text-center mb-4">
+                        <div class="testimonial-avatar mx-auto mb-3" style="width: 5rem; height: 5rem; font-size: 2rem;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h5>Emily Rodriguez</h5>
+                        <p class="text-muted">Head of Sustainability</p>
+                    </div>
+                    <p class="testimonial-text">Environmental scientist and clean energy advocate. Ensures all platform activities align with sustainability goals and environmental best practices. Drives partnerships with renewable energy providers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="hero-section">
+    <div class="container text-center">
+        <div class="hero-content">
+            <h2 class="hero-title" style="font-size: 2.5rem;">Ready to Join the Energy Revolution?</h2>
+            <p class="hero-subtitle">Start trading renewable energy today and be part of the sustainable future.</p>
+            <div class="hero-buttons">
+                {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn-hero-primary">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </a>
+                <a href="{% url 'market' %}" class="btn-hero-secondary">
+                    <i class="fas fa-store"></i> Browse Market
+                </a>
+                {% else %}
+                <a href="{% url 'dashboard' %}" class="btn-hero-primary">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </a>
+                <a href="{% url 'sell_my_energy' %}" class="btn-hero-secondary">
+                    <i class="fas fa-coins"></i> Start Trading
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+

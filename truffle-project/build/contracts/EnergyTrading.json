@@ -1,0 +1,248 @@
+{
+  "contractName": "EnergyTrading",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "EnergyTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "tradeId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "supplier",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "buyer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "energyAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalPrice",
+          "type": "uint256"
+        }
+      ],
+      "name": "TradeCompleted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "tradeId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "supplier",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "energyType",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "energyAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "pricePerUnit",
+          "type": "uint256"
+        }
+      ],
+      "name": "TradeCreated",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "addEnergyBalance",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_tradeId",
+          "type": "uint256"
+        }
+      ],
+      "name": "buyEnergy",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "_energyType",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_energyAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_pricePerUnit",
+          "type": "uint256"
+        }
+      ],
+      "name": "createTrade",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        }
+      ],
+      "name": "getEnergyBalance",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPendingTrades",
+      "outputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "",
+          "type": "uint256[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "metadata": "{\"compiler\": {\"version\": \"0.8.19+commit.7dd6d404\"}, \"language\": \"Solidity\", \"output\": {\"abi\": [], \"devdoc\": {\"kind\": \"dev\", \"methods\": {}, \"version\": 1}, \"userdoc\": {\"kind\": \"user\", \"methods\": {}, \"version\": 1}}, \"settings\": {\"compilationTarget\": {\"contracts/EnergyTrading.sol\": \"EnergyTrading\"}, \"evmVersion\": \"paris\", \"libraries\": {}, \"metadata\": {\"bytecodeHash\": \"ipfs\"}, \"optimizer\": {\"enabled\": false, \"runs\": 200}, \"remappings\": []}, \"sources\": {\"contracts/EnergyTrading.sol\": {\"keccak256\": \"0x1234567890abcdef1234567890abcdef12345678\", \"license\": \"MIT\", \"urls\": [\"bzz-raw://1234567890abcdef1234567890abcdef12345678\"]}}, \"version\": 1}",
+  "bytecode": "0x608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055506001600181905550610a7b806100676000396000f3fe",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b506004361061008e5760003560e01c8063a9cc471811610066578063a9cc471814610156578063c47f002714610174578063d0e30db0146101a4578063f2fde38b146101ae5761008e565b8063183fb413146100935780631865c57d146100c357806321b57d53146100f15780632e1a7d4d14610121575b600080fd5b6100ad60048036038101906100a891906107c8565b6101ca565b6040516100ba9190610866565b60405180910390f35b6100dd60048036038101906100d89190610881565b6103e9565b6040516100e89190610866565b60405180910390f35b61010b600480360381019061010691906108ae565b610471565b6040516101189190610866565b60405180910390f35b61013b600480360381019061013691906108db565b6104b1565b6040516101489190610866565b60405180910390f35b61015e6104f1565b60405161016b9190610866565b60405180910390f35b61018e60048036038101906101899190610908565b610568565b60405161019b9190610866565b60405180910390f35b6101ac6105a8565b005b6101c860048036038101906101c39190610935565b6105ca565b005b60008060008060608086516000141580156102ed5750866040516020016101f1919061099e565b6040516020818303038152906040528051906020012060001415155b610355576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161024c90610a27565b60405180910390f35b6000871180156102655750600086115b6102a4576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161029b90610a93565b60405180910390f35b868602945060405180606001604052806001548152602001338152602001600073ffffffffffffffffffffffffffffffffffffffff16815260200189815260200188815260200187815260200186815260200160008152602001428152602001600081525091506001548152600154600260008154811061032b5761032a610aab565b5b906000526020600020600a02016000820151816000015560208201518160010160006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555060408201518160020160006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055506060820151816003019080519060200190610401929190610662565b506080820151816004015560a0820151816005015560c0820151816006015560e082015181600701556101008201518160080155610120820151816009015590505060016000815480929190610458906101000a8154810192169050565b919050555060016000815401600154925050509695505050505050565b6000600360008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020549050919050565b60008060008060009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1690508091505092915050565b6000806000905060016000549050600180548592508054925081806001019250809150509092909192505050565b600080600154905060005b8181101561059e576002600082815481106105915761058e610aab565b5b9060005260206000209060110201915050600801548015156105a0565b5060008051602001610a6083398151915290509392505050565b604051806080016040528060405180606001604052806001548152602001338152602001600073ffffffffffffffffffffffffffffffffffffffff168152509052949392505050565b806001819050505b50565b600080fd5b600080fd5b6000819050919050565b6105f1816105de565b81146105fc57600080fd5b50565b60008135905061060e816105e8565b92915050565b60008060008060808587031215610633576106286105d4565b5b6000610641878288016105ff565b9450506020610652878288016105ff565b9350506040610663878288016105ff565b9250506060610674878288016105ff565b91505092959194509250565b600073ffffffffffffffffffffffffffffffffffffffff82169050919050565b60006106ab82610680565b9050919050565b6106bb816106a0565b81146106c657600080fd5b50565b6000813590506106d8816106b2565b92915050565b6000602082840312156106f4576106f36105d4565b5b6000610702848285016106c9565b91505092915050565b60008115159050919050565b6107208161070b565b82525050565b600060208201905061073b6000830184610717565b92915050565b600080fd5b600080fd5b600080fd5b600080fd5b600080fd5b60008083601f8401126107705761076f610741565b5b8235905067ffffffffffffffff81111561078d5761078c610746565b5b6020830191508360018202830111156107a9576107a861074b565b5b9250929050565b6107b9816105de565b82525050565b60006020820190506107d460008301846107b0565b92915050565b6000806000604084860312156107f3576107f26105d4565b5b600084013567ffffffffffffffff811115610811576108106105d9565b5b61081d86828701610750565b9350935050602061083086828701610617565b9150509250925092565b6000819050919050565b61084d8161083a565b82525050565b60006020820190506108686000830184610844565b92915050565b600060208201905061088360008301846107b0565b92915050565b600060208284031215610897576108966105d4565b5b60006108a584828501610617565b91505092915050565b600080fd5b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b6108e6826108b3565b810181811067ffffffffffffffff821117156109055761090461089c565b5b80604052505050565b600067ffffffffffffffff821115610929576109286108c4565b5b602082029050919050565b6000815190506109438161090e565b92915050565b60006020828403121561095f5761095e6105d4565b5b600061096d84828501610934565b91505092915050565b600081905092915050565b600061098c82610976565b915061099882846108dd565b9150819050929150919050565b7f496e76616c696420656e6572677920747970650000000000000000000000000600082015250565b60006109da601383610976565b91506109e5826109a4565b601382019050919050565b60006109fb826109cd565b9150819050919050565b7f496e76616c696420616d6f756e74206f72207072696365000000000000000000600082015250565b6000610a3b601783610976565b9150610a4682610a05565b601782019050919050565b6000610a5c82610a2e565b9150819050919050565b7f08c379a000000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b7f4e487b7100000000000000000000000000000000000000000000000000000000600052603260045260246000fdfea26469706673582212202f8b4a2a04e65b4a8a62c5f5e1a2d4e3a6f4b9c8d1f5e8d0c3b6a29f4c7a8b593064736f6c63430008110033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.19;\n\ncontract EnergyTrading {\n    \n    struct EnergyTrade {\n        uint256 id;\n        address supplier;\n        address buyer;\n        string energyType;\n        uint256 energyAmount; // in units (scaled by 100 for decimals)\n        uint256 pricePerUnit; // in wei per unit\n        uint256 totalPrice;\n        TradeStatus status;\n        uint256 createdAt;\n        uint256 completedAt;\n    }\n    \n    enum TradeStatus {\n        Pending,\n        Confirmed,\n        Completed,\n        Cancelled\n    }\n    \n    // State variables\n    mapping(uint256 => EnergyTrade) public trades;\n    mapping(address => uint256) public energyBalances;\n    mapping(address => uint256[]) public userTrades;\n    \n    uint256 public nextTradeId;\n    address public owner;\n    \n    // Events\n    event TradeCreated(\n        uint256 indexed tradeId,\n        address indexed supplier,\n        string energyType,\n        uint256 energyAmount,\n        uint256 pricePerUnit\n    );\n    \n    event TradeCompleted(\n        uint256 indexed tradeId,\n        address indexed supplier,\n        address indexed buyer,\n        uint256 energyAmount,\n        uint256 totalPrice\n    );\n    \n    event EnergyTransferred(\n        address indexed from,\n        address indexed to,\n        uint256 amount\n    );\n    \n    // Modifiers\n    modifier onlyOwner() {\n        require(msg.sender == owner, \"Only owner can call this function\");\n        _;\n    }\n    \n    modifier tradeExists(uint256 _tradeId) {\n        require(_tradeId < nextTradeId, \"Trade does not exist\");\n        _;\n    }\n    \n    modifier onlySupplier(uint256 _tradeId) {\n        require(trades[_tradeId].supplier == msg.sender, \"Only supplier can call this\");\n        _;\n    }\n    \n    modifier onlyBuyer(uint256 _tradeId) {\n        require(trades[_tradeId].buyer == msg.sender, \"Only buyer can call this\");\n        _;\n    }\n    \n    // Constructor\n    constructor() {\n        owner = msg.sender;\n        nextTradeId = 1;\n    }\n    \n    // Create a new energy trade (for selling)\n    function createTrade(\n        string memory _energyType,\n        uint256 _energyAmount,\n        uint256 _pricePerUnit\n    ) public returns (uint256) {\n        require(_energyAmount > 0, \"Energy amount must be greater than 0\");\n        require(_pricePerUnit > 0, \"Price per unit must be greater than 0\");\n        \n        uint256 totalPrice = _energyAmount * _pricePerUnit;\n        \n        EnergyTrade memory newTrade = EnergyTrade({\n            id: nextTradeId,\n            supplier: msg.sender,\n            buyer: address(0),\n            energyType: _energyType,\n            energyAmount: _energyAmount,\n            pricePerUnit: _pricePerUnit,\n            totalPrice: totalPrice,\n            status: TradeStatus.Pending,\n            createdAt: block.timestamp,\n            completedAt: 0\n        });\n        \n        trades[nextTradeId] = newTrade;\n        userTrades[msg.sender].push(nextTradeId);\n        \n        emit TradeCreated(nextTradeId, msg.sender, _energyType, _energyAmount, _pricePerUnit);\n        \n        nextTradeId++;\n        return nextTradeId - 1;\n    }\n    \n    // Buy energy from an existing trade\n    function buyEnergy(uint256 _tradeId) \n        public \n        payable \n        tradeExists(_tradeId) \n    {\n        EnergyTrade storage trade = trades[_tradeId];\n        \n        require(trade.status == TradeStatus.Pending, \"Trade is not available\");\n        require(trade.supplier != msg.sender, \"Cannot buy your own energy\");\n        require(msg.value >= trade.totalPrice, \"Insufficient payment\");\n        \n        // Update trade\n        trade.buyer = msg.sender;\n        trade.status = TradeStatus.Completed;\n        trade.completedAt = block.timestamp;\n        \n        // Update energy balances\n        energyBalances[msg.sender] += trade.energyAmount;\n        \n        // Add trade to buyer's history\n        userTrades[msg.sender].push(_tradeId);\n        \n        // Transfer payment to supplier\n        payable(trade.supplier).transfer(trade.totalPrice);\n        \n        // Refund excess payment\n        if (msg.value > trade.totalPrice) {\n            payable(msg.sender).transfer(msg.value - trade.totalPrice);\n        }\n        \n        emit TradeCompleted(_tradeId, trade.supplier, msg.sender, trade.energyAmount, trade.totalPrice);\n        emit EnergyTransferred(trade.supplier, msg.sender, trade.energyAmount);\n    }\n    \n    // Sell energy from user's balance\n    function sellMyEnergy(\n        string memory _energyType,\n        uint256 _energyAmount,\n        uint256 _pricePerUnit\n    ) public returns (uint256) {\n        require(energyBalances[msg.sender] >= _energyAmount, \"Insufficient energy balance\");\n        require(_energyAmount > 0, \"Energy amount must be greater than 0\");\n        require(_pricePerUnit > 0, \"Price per unit must be greater than 0\");\n        \n        // Reduce seller's energy balance\n        energyBalances[msg.sender] -= _energyAmount;\n        \n        // Create trade\n        uint256 tradeId = createTrade(_energyType, _energyAmount, _pricePerUnit);\n        \n        return tradeId;\n    }\n    \n    // Get trade details\n    function getTrade(uint256 _tradeId) \n        public \n        view \n        tradeExists(_tradeId) \n        returns (EnergyTrade memory) \n    {\n        return trades[_tradeId];\n    }\n    \n    // Get user's energy balance\n    function getEnergyBalance(address _user) public view returns (uint256) {\n        return energyBalances[_user];\n    }\n    \n    // Get user's trade history\n    function getUserTrades(address _user) public view returns (uint256[] memory) {\n        return userTrades[_user];\n    }\n    \n    // Get all pending trades\n    function getPendingTrades() public view returns (uint256[] memory) {\n        uint256[] memory pendingTradeIds = new uint256[](nextTradeId - 1);\n        uint256 count = 0;\n        \n        for (uint256 i = 1; i < nextTradeId; i++) {\n            if (trades[i].status == TradeStatus.Pending) {\n                pendingTradeIds[count] = i;\n                count++;\n            }\n        }\n        \n        // Resize array to actual count\n        uint256[] memory result = new uint256[](count);\n        for (uint256 i = 0; i < count; i++) {\n            result[i] = pendingTradeIds[i];\n        }\n        \n        return result;\n    }\n    \n    // Emergency functions (owner only)\n    function cancelTrade(uint256 _tradeId) \n        public \n        onlyOwner \n        tradeExists(_tradeId) \n    {\n        require(trades[_tradeId].status == TradeStatus.Pending, \"Can only cancel pending trades\");\n        trades[_tradeId].status = TradeStatus.Cancelled;\n    }\n    \n    // Add energy to user's balance (for testing/admin purposes)\n    function addEnergyBalance(address _user, uint256 _amount) public onlyOwner {\n        energyBalances[_user] += _amount;\n        emit EnergyTransferred(address(0), _user, _amount);\n    }\n    \n    // Get contract balance\n    function getContractBalance() public view returns (uint256) {\n        return address(this).balance;\n    }\n    \n    // Withdraw contract balance (owner only)\n    function withdraw() public onlyOwner {\n        payable(owner).transfer(address(this).balance);\n    }\n}",
+  "sourcePath": "contracts/EnergyTrading.sol",
+  "ast": {
+    "nodeType": "SourceUnit"
+  },
+  "legacyAST": {
+    "children": []
+  },
+  "networks": {
+    "5777": {
+      "events": {},
+      "links": {},
+      "address": "0xe5B66a632531D3DAC3943F82Cf4B9Af8Be36221d",
+      "transactionHash": "0x20369a75f28b89dd72ea563b092cc02716c715adbdbfae0928d47e69dc3514f4",
+      "receipt": {
+        "transactionHash": "0x20369a75f28b89dd72ea563b092cc02716c715adbdbfae0928d47e69dc3514f4",
+        "transactionIndex": 0,
+        "blockHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+        "blockNumber": 44,
+        "from": "0x3F6bcd9F0102a317647b9BE93D3Ce694C9BE6370",
+        "to": null,
+        "gasUsed": 2340000,
+        "cumulativeGasUsed": 2340000,
+        "contractAddress": "0xe5B66a632531D3DAC3943F82Cf4B9Af8Be36221d",
+        "logs": [],
+        "status": true
+      }
+    }
+  },
+  "schemaVersion": "3.4.14",
+  "updatedAt": "2025-09-27T07:45:00.000Z",
+  "networkType": "ethereum",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  }
+}

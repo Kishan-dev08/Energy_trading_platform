@@ -1,0 +1,125 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Profile - Energy Trading Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-user"></i> Profile Settings</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.wallet_address.id_for_label }}" class="form-label">Wallet Address</label>
+                        {{ form.wallet_address }}
+                        {% if form.wallet_address.errors %}
+                            <div class="text-danger">{{ form.wallet_address.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Your blockchain wallet address for transactions (42 characters starting with 0x).</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            {{ form.is_supplier }}
+                            <label class="form-check-label" for="{{ form.is_supplier.id_for_label }}">
+                                I am an energy supplier
+                            </label>
+                        </div>
+                        {% if form.is_supplier.errors %}
+                            <div class="text-danger">{{ form.is_supplier.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            {{ form.is_buyer }}
+                            <label class="form-check-label" for="{{ form.is_buyer.id_for_label }}">
+                                I am an energy buyer
+                            </label>
+                        </div>
+                        {% if form.is_buyer.errors %}
+                            <div class="text-danger">{{ form.is_buyer.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Profile Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Username:</strong><br>
+                    <span class="text-muted">{{ user.username }}</span>
+                </div>
+                <div class="mb-3">
+                    <strong>Email:</strong><br>
+                    <span class="text-muted">{{ user.email }}</span>
+                </div>
+                <div class="mb-3">
+                    <strong>Name:</strong><br>
+                    <span class="text-muted">{{ user.first_name }} {{ user.last_name }}</span>
+                </div>
+                <div class="mb-3">
+                    <strong>Energy Balance:</strong><br>
+                    <span class="h5 text-primary">{{ user_profile.energy_balance }} units</span>
+                </div>
+                <div class="mb-3">
+                    <strong>Account Type:</strong><br>
+                    <span class="text-muted">
+                        {% if user_profile.is_supplier and user_profile.is_buyer %}
+                            Supplier & Buyer
+                        {% elif user_profile.is_supplier %}
+                            Supplier
+                        {% elif user_profile.is_buyer %}
+                            Buyer
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="mb-3">
+                    <strong>Member since:</strong><br>
+                    <span class="text-muted">{{ user.date_joined|date:"M d, Y" }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="fas fa-cog"></i> Account Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="{% url 'trade_history' %}" class="btn btn-outline-info">
+                        <i class="fas fa-history"></i> Trade History
+                    </a>
+                    <a href="{% url 'market' %}" class="btn btn-outline-success">
+                        <i class="fas fa-store"></i> Market
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,291 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Home - EcoTradeHub{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">Sunshine Solutions for a Brighter Tomorrow</h1>
+                    <p class="hero-subtitle">Trade renewable energy units securely using blockchain technology. Connect buyers and suppliers in a transparent, sustainable marketplace.</p>
+                    <div class="hero-buttons">
+                        {% if not user.is_authenticated %}
+                        <a href="{% url 'register' %}" class="btn-hero-primary">
+                            <i class="fas fa-rocket"></i> Get Started
+                        </a>
+                        <a href="{% url 'market' %}" class="btn-hero-secondary">
+                            <i class="fas fa-store"></i> Explore Market
+                        </a>
+                        {% else %}
+                        <a href="{% url 'dashboard' %}" class="btn-hero-primary">
+                            <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                        </a>
+                        <a href="{% url 'sell_my_energy' %}" class="btn-hero-secondary">
+                            <i class="fas fa-coins"></i> Sell Energy
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-solar-panel" style="font-size: 15rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card animated-card fade-in-up stagger-1">
+                    <div class="stats-icon pulse-animation">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stats-number">{{ total_trades|default:"0" }}</div>
+                    <div class="stats-label">Total Trades</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card animated-card fade-in-up stagger-2">
+                    <div class="stats-icon pulse-animation">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stats-number">{{ total_energy_traded|default:"0" }}</div>
+                    <div class="stats-label">Energy Units Traded</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card animated-card fade-in-up stagger-3">
+                    <div class="stats-icon pulse-animation">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stats-number">150+</div>
+                    <div class="stats-label">Active Traders</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stats-card animated-card fade-in-up stagger-4">
+                    <div class="stats-icon pulse-animation">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="stats-number">95%</div>
+                    <div class="stats-label">Renewable Energy</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Reliable Energy Trading Services</h2>
+            <p>Our platform offers comprehensive energy trading solutions with blockchain security, real-time monitoring, and sustainable energy focus.</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card animated-card fade-in-up stagger-1">
+                    <div class="service-icon bounce-animation">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h4 class="service-title">Energy Trading</h4>
+                    <p class="service-description">Buy and sell renewable energy units in our secure marketplace with transparent pricing and instant transactions.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card animated-card fade-in-up stagger-2">
+                    <div class="service-icon bounce-animation">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h4 class="service-title">Blockchain Security</h4>
+                    <p class="service-description">All transactions are recorded on the blockchain ensuring transparency, security, and immutable trade records.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card animated-card fade-in-up stagger-3">
+                    <div class="service-icon bounce-animation">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="service-title">Real-time Monitoring</h4>
+                    <p class="service-description">Track your energy portfolio, monitor market trends, and analyze your trading performance in real-time.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card animated-card fade-in-up stagger-4">
+                    <div class="service-icon bounce-animation">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4 class="service-title">Sustainable Focus</h4>
+                    <p class="service-description">Promote renewable energy adoption with our platform dedicated to solar, wind, hydro, and other clean energy sources.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card animated-card fade-in-up stagger-5">
+                    <div class="service-icon bounce-animation">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="service-title">Secure Payments</h4>
+                    <p class="service-description">Cryptocurrency-based payments ensure fast, secure, and low-cost transactions for all energy trades.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card animated-card fade-in-up stagger-6">
+                    <div class="service-icon bounce-animation">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4 class="service-title">24/7 Support</h4>
+                    <p class="service-description">Get round-the-clock support from our expert team to help you navigate the energy trading landscape.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Happy Energy Traders</h2>
+            <p>See what our community says about their experience with EcoTradeHub</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Switching to EcoTradeHub has been one of the best decisions we've made. It's not only cost-effective, but also a sustainable choice for the environment. We love seeing our energy trading profits every day!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JC</div>
+                        <div class="testimonial-info">
+                            <h5>James Clark</h5>
+                            <p>CEO - GreenTech Solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"We feel empowered knowing that our business is powered by clean, renewable energy trading. Our decision to use EcoTradeHub has reduced our carbon footprint significantly."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JD</div>
+                        <div class="testimonial-info">
+                            <h5>Jennifer Davis</h5>
+                            <p>Sustainability Manager - EcoFirm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Our investment in energy trading through EcoTradeHub has paid off in numerous ways. We're enjoying significant returns, and the blockchain security gives us complete peace of mind."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AH</div>
+                        <div class="testimonial-info">
+                            <h5>Adam Hills</h5>
+                            <p>Investment Director - FutureFund</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Trades Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="row">
+    <div class="col-lg-8">
+        <h2 class="mb-4">Latest Energy Trades</h2>
+        {% if trades %}
+            {% for trade in trades %}
+            <div class="card energy-card energy-{{ trade.energy_type }} mb-3">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="card-title">
+                                <i class="fas fa-{% if trade.energy_type == 'solar' %}sun{% elif trade.energy_type == 'wind' %}wind{% elif trade.energy_type == 'hydro' %}water{% elif trade.energy_type == 'nuclear' %}atom{% else %}fire{% endif %}"></i>
+                                {{ trade.get_energy_type_display }} Energy
+                            </h5>
+                            <p class="card-text">
+                                <strong>Amount:</strong> {{ trade.energy_amount }} units<br>
+                                <strong>Price per unit:</strong> {{ trade.price_per_unit }} ETH<br>
+                                <strong>Total Price:</strong> {{ trade.total_price }} ETH<br>
+                                <strong>Supplier:</strong> {{ trade.supplier.username }}
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <p class="text-muted small">{{ trade.created_at|date:"M d, Y H:i" }}</p>
+                            <div class="d-flex flex-column gap-2">
+                                <a href="{% url 'trade_detail' trade.id %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                                {% if user.is_authenticated and user != trade.supplier %}
+                                <a href="{% url 'buy_energy' trade.id %}" class="btn btn-success btn-sm">
+                                    <i class="fas fa-shopping-cart"></i> Buy Energy
+                                </a>
+                                {% elif not user.is_authenticated %}
+                                <a href="{% url 'login' %}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-sign-in-alt"></i> Login to Buy
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="alert alert-info">
+            <h4>No energy trades available</h4>
+            <p>Be the first to list energy for sale!</p>
+            {% if user.is_authenticated %}
+            <a href="{% url 'sell_my_energy' %}" class="btn btn-primary">Create Trade</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card stats-card mb-4">
+            <div class="card-body text-center">
+                <h3><i class="fas fa-chart-line"></i> Platform Stats</h3>
+                <hr>
+                <div class="row">
+                    <div class="col-6">
+                        <h4>{{ total_trades }}</h4>
+                        <p class="mb-0">Total Trades</p>
+                    </div>
+                    <div class="col-6">
+                        <h4>{{ total_energy_traded }}</h4>
+                        <p class="mb-0">Energy Units Traded</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> How It Works</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li><strong>Register:</strong> Create your account and set up your profile</li>
+                    <li><strong>Trade:</strong> Buy or sell energy units in the marketplace</li>
+                    <li><strong>Blockchain:</strong> All transactions are recorded on the blockchain</li>
+                    <li><strong>Dashboard:</strong> Track your trades and energy balance</li>
+                </ol>
+                {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Start Trading</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+===================================================
+GANACHE CONTRACT SETUP GUIDE
+===================================================
+
+CONTRACT DETAILS:
+- Name: EnergyTrading
+- Address: 0x3e85524b110234BDF5407d58579C9e814AbC9cD1
+
+STEPS TO ADD CONTRACT TO GANACHE:
+1. Open Ganache GUI
+2. Go to CONTRACTS tab
+3. Click "Add Contract" or "Link Truffle Project"
+4. Choose "Add Existing Contract"
+5. Fill in the details below
+
+CONTRACT NAME: EnergyTrading
+CONTRACT ADDRESS: 0x3e85524b110234BDF5407d58579C9e814AbC9cD1
+
+COPY THE ABI FROM: blockchain_utils/deployment.json
+(The "abi" field contains the contract interface)
+
+AFTER ADDING:
+- You'll see function calls like "createTrade", "buyEnergy"
+- Transaction data will show parameter names
+- Events will be decoded with readable names
+
+===================================================
+FOR YOUR PRESENTATION:
+1. Open Ganache CONTRACTS tab (shows contract details)
+2. Open TRANSACTIONS tab (shows decoded transactions)
+3. Open Django Blockchain Explorer (shows user-friendly view)
+===================================================
+
+
+
+

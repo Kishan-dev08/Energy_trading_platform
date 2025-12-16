@@ -1,0 +1,123 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Sell My Energy - Energy Trading Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-coins"></i> Sell My Energy
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Available Energy Balance:</strong> {{ user_profile.energy_balance }} units
+                    <br>
+                    <small>You can only sell energy that you currently own. This energy comes from previous purchases.</small>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Important:</strong> You cannot create energy from nothing! 
+                    This page only allows you to resell energy you've already bought.
+                    <br>
+                    <small>If you want to buy more energy first, <a href="{% url 'market' %}">visit the market</a>.</small>
+                </div>
+
+                {% if user_profile.energy_balance <= 0 %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    You don't have any energy to sell. Please buy some energy first!
+                    <br>
+                    <a href="{% url 'market' %}" class="btn btn-primary btn-sm mt-2">
+                        <i class="fas fa-shopping-cart"></i> Browse Market
+                    </a>
+                </div>
+                {% else %}
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="energy_type" class="form-label">Energy Type</label>
+                        <select class="form-select" id="energy_type" name="energy_type" required>
+                            <option value="">Select energy type</option>
+                            {% for key, value in energy_types %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="energy_amount" class="form-label">Energy Amount (units)</label>
+                        <input type="number" class="form-control" id="energy_amount" name="energy_amount" 
+                               step="0.01" min="0.01" max="{{ user_profile.energy_balance }}" required>
+                        <div class="form-text">
+                            Maximum: {{ user_profile.energy_balance }} units available
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="price_per_unit" class="form-label">Price per Unit ($)</label>
+                        <input type="number" class="form-control" id="price_per_unit" name="price_per_unit" 
+                               step="0.01" min="0.01" required>
+                        <div class="form-text">
+                            Set your selling price per energy unit
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">Total Sale Value</h6>
+                                <p class="card-text" id="total_price">
+                                    Enter amount and price to see total value
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-coins"></i> List Energy for Sale
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const amountInput = document.getElementById('energy_amount');
+    const priceInput = document.getElementById('price_per_unit');
+    const totalPriceDiv = document.getElementById('total_price');
+    
+    function updateTotal() {
+        const amount = parseFloat(amountInput.value) || 0;
+        const price = parseFloat(priceInput.value) || 0;
+        const total = amount * price;
+        
+        if (amount > 0 && price > 0) {
+            totalPriceDiv.innerHTML = `
+                <strong>$${total.toFixed(2)}</strong>
+                <br>
+                <small>${amount} units × $${price.toFixed(2)} per unit</small>
+            `;
+        } else {
+            totalPriceDiv.innerHTML = 'Enter amount and price to see total value';
+        }
+    }
+    
+    amountInput.addEventListener('input', updateTotal);
+    priceInput.addEventListener('input', updateTotal);
+});
+</script>
+{% endblock %}

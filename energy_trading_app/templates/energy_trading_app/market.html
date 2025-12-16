@@ -1,0 +1,106 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Market - Energy Trading Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="fas fa-store"></i> Energy Market</h1>
+    </div>
+</div>
+
+<!-- Filter -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="get" class="d-flex">
+            <select name="energy_type" class="form-select me-2">
+                <option value="">All Energy Types</option>
+                {% for value, label in energy_types %}
+                <option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{% url 'create_trade' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Sell Energy
+        </a>
+    </div>
+</div>
+
+<!-- Energy Trades -->
+<div class="row">
+    {% if trades %}
+        {% for trade in trades %}
+        <div class="col-lg-6 mb-4">
+            <div class="card energy-card energy-{{ trade.energy_type }}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title">
+                            <i class="fas fa-{% if trade.energy_type == 'solar' %}sun{% elif trade.energy_type == 'wind' %}wind{% elif trade.energy_type == 'hydro' %}water{% elif trade.energy_type == 'nuclear' %}atom{% else %}fire{% endif %}"></i>
+                            {{ trade.get_energy_type_display }} Energy
+                        </h5>
+                        <span class="badge bg-secondary">{{ trade.get_status_display }}</span>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <strong>Amount:</strong><br>
+                            <span class="h5 text-primary">{{ trade.energy_amount }} units</span>
+                        </div>
+                        <div class="col-6">
+                            <strong>Price per unit:</strong><br>
+                            <span class="h5 text-success">${{ trade.price_per_unit }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <strong>Total Price:</strong><br>
+                            <span class="h4 text-primary">${{ trade.total_price }}</span>
+                        </div>
+                        <div class="col-6">
+                            <strong>Supplier:</strong><br>
+                            <span class="text-muted">{{ trade.supplier.username }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="fas fa-clock"></i> {{ trade.created_at|date:"M d, Y H:i" }}
+                        </small>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'trade_detail' trade.id %}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-eye"></i> Details
+                            </a>
+                            {% if user.is_authenticated and user != trade.supplier and trade.status == 'pending' %}
+                            <a href="{% url 'buy_energy' trade.id %}" class="btn btn-success btn-sm">
+                                <i class="fas fa-shopping-cart"></i> Buy
+                            </a>
+                            {% elif user == trade.supplier %}
+                            <span class="text-muted small">Your trade</span>
+                            {% elif not user.is_authenticated %}
+                            <a href="{% url 'login' %}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <h4><i class="fas fa-info-circle"></i> No Energy Trades Available</h4>
+            <p>There are currently no energy trades matching your criteria.</p>
+            {% if user.is_authenticated %}
+            <a href="{% url 'create_trade' %}" class="btn btn-primary">Be the first to list energy</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

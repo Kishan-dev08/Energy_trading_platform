@@ -1,0 +1,228 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Blockchain Explorer - Energy Trading Platform{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-0"><i class="fas fa-cube text-primary"></i> Blockchain Explorer</h1>
+        <p class="text-muted mb-0">Real-time blockchain activity monitoring</p>
+    </div>
+    <div>
+        <button class="btn btn-outline-primary me-2" onclick="location.reload()">
+            <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Dashboard
+        </a>
+    </div>
+</div>
+
+{% if blockchain_info.connected %}
+<!-- Connection Status -->
+<div class="alert alert-success border-0 shadow-sm mb-4">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-wifi text-success fa-lg me-3"></i>
+        <div>
+            <h6 class="mb-1">✅ Connected to Ganache Blockchain</h6>
+            <small class="text-muted">Contract: <code>{{ blockchain_info.contract_address|slice:":10" }}...{{ blockchain_info.contract_address|slice:"-8:" }}</code></small>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-handshake fa-2x text-success mb-2"></i>
+                <h4 class="text-success mb-1">{{ blockchain_trades|length }}</h4>
+                <p class="text-muted small mb-0">Total Trades</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                <h4 class="text-warning mb-1">
+                    {% with pending_count=0 %}
+                        {% for trade in blockchain_trades %}
+                            {% if trade.status == 0 %}
+                                {% with pending_count=pending_count|add:1 %}{% endwith %}
+                            {% endif %}
+                        {% endfor %}
+                        {{ pending_count }}
+                    {% endwith %}
+                </h4>
+                <p class="text-muted small mb-0">Pending Trades</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-bolt fa-2x text-primary mb-2"></i>
+                <h4 class="text-primary mb-1">
+                    {% with total_energy=0 %}
+                        {% for trade in blockchain_trades %}
+                            {% with total_energy=total_energy|add:trade.energy_amount %}{% endwith %}
+                        {% endfor %}
+                        {{ total_energy }}
+                    {% endwith %}
+                </h4>
+                <p class="text-muted small mb-0">Total Energy (kWh)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fab fa-ethereum fa-2x text-info mb-2"></i>
+                <h4 class="text-info mb-1">
+                    {% with total_value=0 %}
+                        {% for trade in blockchain_trades %}
+                            {% with total_value=total_value|add:trade.total_price %}{% endwith %}
+                        {% endfor %}
+                        {{ total_value|floatformat:3 }}
+                    {% endwith %}
+                </h4>
+                <p class="text-muted small mb-0">Total Value (ETH)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Energy Trades Table -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white border-bottom">
+        <h5 class="mb-0"><i class="fas fa-bolt text-warning me-2"></i>Recent Energy Trades</h5>
+    </div>
+    <div class="card-body p-0">
+        {% if blockchain_trades %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="border-0">Trade</th>
+                        <th class="border-0">Energy</th>
+                        <th class="border-0">Price</th>
+                        <th class="border-0">Supplier</th>
+                        <th class="border-0">Status</th>
+                        <th class="border-0">Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trade in blockchain_trades %}
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary rounded-pill">#{{ trade.id }}</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-solar-panel text-warning me-2"></i>
+                                <div>
+                                    <div class="fw-bold">{{ trade.energy_type }}</div>
+                                    <small class="text-muted">{{ trade.energy_amount }} kWh</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="fw-bold">{{ trade.total_price }} ETH</div>
+                            <small class="text-muted">{{ trade.price_per_unit }} ETH/unit</small>
+                        </td>
+                        <td>
+                            <code class="bg-light px-2 py-1 rounded">{{ trade.supplier|slice:":6" }}...{{ trade.supplier|slice:"-4:" }}</code>
+                        </td>
+                        <td>
+                            {% if trade.status == 0 %}
+                                <span class="badge bg-warning">🕐 Pending</span>
+                            {% elif trade.status == 1 %}
+                                <span class="badge bg-info">⏳ Confirmed</span>
+                            {% elif trade.status == 2 %}
+                                <span class="badge bg-success">✅ Completed</span>
+                            {% else %}
+                                <span class="badge bg-danger">❌ Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small class="text-muted">{{ trade.created_at|date:"H:i:s" }}</small>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-battery-empty fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No Energy Trades Yet</h5>
+            <p class="text-muted">Start trading energy to see blockchain activity!</p>
+            <a href="{% url 'market' %}" class="btn btn-primary">
+                <i class="fas fa-shopping-cart"></i> Browse Market
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if recent_transactions %}
+<!-- Recent Transactions -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white border-bottom">
+        <h5 class="mb-0"><i class="fas fa-history text-info me-2"></i>Recent Blockchain Transactions</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="border-0">Block</th>
+                        <th class="border-0">Transaction Hash</th>
+                        <th class="border-0">From</th>
+                        <th class="border-0">Gas Used</th>
+                        <th class="border-0">Value (ETH)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tx in recent_transactions %}
+                    <tr>
+                        <td><span class="badge bg-dark rounded-pill">{{ tx.block }}</span></td>
+                        <td><code class="bg-light px-2 py-1 rounded">{{ tx.hash|slice:":8" }}...{{ tx.hash|slice:"-6:" }}</code></td>
+                        <td><code class="bg-light px-2 py-1 rounded">{{ tx.from|slice:":6" }}...{{ tx.from|slice:"-4:" }}</code></td>
+                        <td><span class="text-muted">{{ tx.gas_used|floatformat:0 }}</span></td>
+                        <td><strong>{{ tx.value|floatformat:4 }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% else %}
+<!-- Blockchain Offline -->
+<div class="alert alert-warning border-0 shadow-sm">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-exclamation-triangle text-warning fa-lg me-3"></i>
+        <div>
+            <h6 class="mb-1">⚠️ Blockchain Connection Failed</h6>
+            <p class="mb-0">Unable to connect to Ganache. Make sure it's running on <code>http://127.0.0.1:7545</code></p>
+        </div>
+    </div>
+</div>
+
+<div class="text-center py-5">
+    <i class="fas fa-plug fa-3x text-muted mb-3"></i>
+    <h4 class="text-muted">Blockchain Offline</h4>
+    <p class="text-muted">Start Ganache to view blockchain data</p>
+    <button class="btn btn-primary" onclick="location.reload()">
+        <i class="fas fa-redo"></i> Try Again
+    </button>
+</div>
+{% endif %}
+
+{% endblock %}
+

@@ -1,0 +1,66 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Complete Trade - Energy Trading Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h3><i class="fas fa-check-circle"></i> Complete Trade</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-info-circle"></i> Trade Details</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Energy Type:</strong><br>
+                            <span class="h5 text-primary">{{ trade.get_energy_type_display }}</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Buyer:</strong><br>
+                            <span class="text-muted">{{ trade.buyer.username }}</span>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <strong>Amount:</strong><br>
+                            <span class="h5 text-primary">{{ trade.energy_amount }} units</span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Price per unit:</strong><br>
+                            <span class="h5 text-success">${{ trade.price_per_unit }}</span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Total Price:</strong><br>
+                            <span class="h4 text-primary">${{ trade.total_price }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="alert alert-warning">
+                        <h6><i class="fas fa-exclamation-triangle"></i> Confirmation Required</h6>
+                        <p class="mb-0">By clicking "Complete Trade", you confirm that you have delivered {{ trade.energy_amount }} units of {{ trade.get_energy_type_display }} energy to {{ trade.buyer.username }}.</p>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-check"></i> Complete Trade
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

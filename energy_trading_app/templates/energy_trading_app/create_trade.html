@@ -1,0 +1,80 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Sell Energy - Energy Trading Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header text-center bg-warning text-dark">
+                <h3><i class="fas fa-industry"></i> Create Energy (Producers Only)</h3>
+                <small>⚠️ This creates new energy from production, not from your balance</small>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.energy_type.id_for_label }}" class="form-label">Energy Type</label>
+                        {{ form.energy_type }}
+                        {% if form.energy_type.errors %}
+                            <div class="text-danger">{{ form.energy_type.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.energy_amount.id_for_label }}" class="form-label">Energy Amount (units)</label>
+                        {{ form.energy_amount }}
+                        {% if form.energy_amount.errors %}
+                            <div class="text-danger">{{ form.energy_amount.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Enter the amount of energy units you want to sell.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.price_per_unit.id_for_label }}" class="form-label">Price per Unit ($)</label>
+                        {{ form.price_per_unit }}
+                        {% if form.price_per_unit.errors %}
+                            <div class="text-danger">{{ form.price_per_unit.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Set your price per energy unit in dollars.</div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle"></i> Total Price Preview</h6>
+                        <p class="mb-0">Your total price will be calculated automatically: <strong id="total-price">$0.00</strong></p>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Create Trade
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const energyAmount = document.getElementById('id_energy_amount');
+    const pricePerUnit = document.getElementById('id_price_per_unit');
+    const totalPrice = document.getElementById('total-price');
+    
+    function calculateTotal() {
+        const amount = parseFloat(energyAmount.value) || 0;
+        const price = parseFloat(pricePerUnit.value) || 0;
+        const total = amount * price;
+        totalPrice.textContent = '$' + total.toFixed(2);
+    }
+    
+    energyAmount.addEventListener('input', calculateTotal);
+    pricePerUnit.addEventListener('input', calculateTotal);
+});
+</script>
+{% endblock %}

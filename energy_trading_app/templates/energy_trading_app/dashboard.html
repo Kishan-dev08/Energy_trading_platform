@@ -1,0 +1,291 @@
+{% extends 'energy_trading_app/base.html' %}
+
+{% block title %}Dashboard - Energy Trading Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+        <p class="lead">Welcome back, {{ user.username }}!</p>
+        <div class="alert alert-primary">
+            <i class="fas fa-user"></i>
+            <strong>Your Role:</strong> 
+            {% if user_profile.energy_balance > 0 %}
+                Energy Trader (Can buy and sell)
+            {% else %}
+                Energy Buyer (Can buy energy, need energy to sell)
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stats-card bg-success text-white">
+            <div class="card-body text-center">
+                <h3><i class="fab fa-ethereum"></i></h3>
+                <h4>{{ real_eth_balance|floatformat:2 }} ETH</h4>
+                <p class="mb-0">Ganache Balance</p>
+                <small>{{ ganache_address|slice:":10" }}...{{ ganache_address|slice:"-6:" }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3><i class="fas fa-battery-full"></i></h3>
+                <h4>{{ user_profile.energy_balance }}</h4>
+                <p class="mb-0">Energy Balance</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3><i class="fas fa-arrow-up"></i></h3>
+                <h4>{{ total_supplied }}</h4>
+                <p class="mb-0">Energy Supplied</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3><i class="fas fa-arrow-down"></i></h3>
+                <h4>{{ total_bought }}</h4>
+                <p class="mb-0">Energy Bought</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3><i class="fas fa-dollar-sign"></i></h3>
+                <h4>${{ total_earnings|floatformat:2 }}</h4>
+                <p class="mb-0">Total Earnings</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blockchain Status -->
+{% if blockchain_info.connected %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-link"></i> Blockchain Status - Connected
+                    <span class="badge bg-light text-success ms-2">LIVE</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Your Wallet:</strong><br>
+                        <code class="text-primary">{{ blockchain_info.account_address|slice:":10" }}...{{ blockchain_info.account_address|slice:"-8:" }}</code>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>ETH Balance:</strong><br>
+                        <span class="text-success">{{ blockchain_info.eth_balance|floatformat:4 }} ETH</span>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Blockchain Energy:</strong><br>
+                        <span class="text-info">{{ blockchain_info.blockchain_energy_balance|floatformat:2 }} units</span>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle"></i>
+                        All your trades are recorded on the blockchain for transparency and security.
+                    </small>
+                    <div class="mt-2">
+                        <a href="{% url 'blockchain_explorer' %}" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-cube"></i> View Blockchain Explorer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Blockchain Offline:</strong> 
+            Trading will work normally, but blockchain features are not available. 
+            Make sure Ganache is running for full blockchain integration.
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white text-center">
+                                <i class="fas fa-coins"></i> Selling
+                            </div>
+                            <div class="card-body text-center">
+                                {% if user_profile.energy_balance > 0 %}
+                                    <h5 class="text-success">{{ user_profile.energy_balance }} units available</h5>
+                                    <a href="{% url 'sell_my_energy' %}" class="btn btn-success w-100">
+                                        <i class="fas fa-coins"></i> Sell My Energy
+                                    </a>
+                                    <small class="text-muted mt-2 d-block">You can sell energy you own</small>
+                                {% else %}
+                                    <h5 class="text-muted">0 units available</h5>
+                                    <button class="btn btn-secondary w-100" disabled>
+                                        <i class="fas fa-ban"></i> No Energy to Sell
+                                    </button>
+                                    <small class="text-muted mt-2 d-block">Buy energy first to enable selling</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white text-center">
+                                <i class="fas fa-shopping-cart"></i> Buying
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="text-info">Always Available</h5>
+                                <a href="{% url 'market' %}" class="btn btn-info w-100">
+                                    <i class="fas fa-shopping-cart"></i> Browse Market
+                                </a>
+                                <small class="text-muted mt-2 d-block">Anyone can buy energy</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-12">
+                        {% if user_profile.energy_balance > 0 %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <strong>You're an Energy Trader!</strong>
+                            You have {{ user_profile.energy_balance }} units to sell and can buy more from the market.
+                        </div>
+                        {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>You're an Energy Buyer!</strong>
+                            Buy energy from the market. Once you own energy, you can resell it if you change your mind.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Available Trades to Buy -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-shopping-cart"></i> Available to Buy</h5>
+                <a href="{% url 'market' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if available_trades %}
+                    {% for trade in available_trades %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <strong>{{ trade.get_energy_type_display }}</strong><br>
+                            <small class="text-muted">{{ trade.energy_amount }} units - ${{ trade.total_price }}</small>
+                        </div>
+                        <div>
+                            <a href="{% url 'buy_energy' trade.id %}" class="btn btn-sm btn-success">Buy</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="text-muted">No energy available for purchase.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Trades -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-exchange-alt"></i> Your Trades</h5>
+                <a href="{% url 'trade_history' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if supplied_trades or bought_trades %}
+                    {% for trade in supplied_trades %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <strong>{{ trade.get_energy_type_display }}</strong><br>
+                            <small class="text-muted">{{ trade.energy_amount }} units - ${{ trade.total_price }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-{% if trade.status == 'completed' %}success{% elif trade.status == 'confirmed' %}warning{% else %}secondary{% endif %}">
+                                {{ trade.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% for trade in bought_trades %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <strong>{{ trade.get_energy_type_display }} (Bought)</strong><br>
+                            <small class="text-muted">{{ trade.energy_amount }} units - ${{ trade.total_price }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-{% if trade.status == 'completed' %}success{% elif trade.status == 'confirmed' %}warning{% else %}secondary{% endif %}">
+                                {{ trade.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="text-muted">No trades yet. <a href="{% url 'sell_my_energy' %}">Sell your energy</a> or <a href="{% url 'market' %}">browse the market</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-history"></i> Recent Transactions</h5>
+            </div>
+            <div class="card-body">
+                {% if transactions %}
+                    {% for transaction in transactions %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <strong>{{ transaction.get_transaction_type_display }}</strong><br>
+                            <small class="text-muted">{{ transaction.energy_amount }} units - ${{ transaction.price }}</small>
+                        </div>
+                        <div>
+                            <small class="text-muted">{{ transaction.created_at|date:"M d, H:i" }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="text-muted">No transactions yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
